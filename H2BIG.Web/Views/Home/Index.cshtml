@@ -1,0 +1,132 @@
+@model H2BIG.Web.ViewModels.DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2 fw-bold">Station Overview</h1>
+    <div class="btn-toolbar mb-2 mb-md-0">
+        <a asp-controller="Sales" asp-action="Create" class="btn btn-sm btn-primary shadow-sm">
+            <i class="bi bi-plus-lg"></i> New Sale
+        </a>
+    </div>
+</div>
+
+<!-- KPI Row -->
+<div class="row">
+    <div class="col-md-3 mb-4">
+        <div class="card h-100 kpi-card shadow-sm p-3">
+            <div class="card-body">
+                <h6 class="text-muted text-uppercase small fw-bold">Today's Sales</h6>
+                <div class="kpi-value">₱@Model.TotalSalesToday.ToString("N2")</div>
+                <div class="small text-success mt-2"><i class="bi bi-graph-up"></i> @Model.TotalTransactionsToday Transactions</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-4">
+        <div class="card h-100 shadow-sm p-3 border-left" style="border-left: 5px solid #ffc107;">
+            <div class="card-body">
+                <h6 class="text-muted text-uppercase small fw-bold">Pending Deliveries</h6>
+                <div class="kpi-value text-warning">@Model.PendingDeliveries</div>
+                <div class="small text-muted mt-2">Active Rider Routes</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-4">
+        <div class="card h-100 shadow-sm p-3 border-left" style="border-left: 5px solid #198754;">
+            <div class="card-body">
+                <h6 class="text-muted text-uppercase small fw-bold">Total Customers</h6>
+                <div class="kpi-value text-success">@Model.TotalCustomers</div>
+                <div class="small text-muted mt-2">Registered Members</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-4">
+        <div class="card h-100 shadow-sm p-3 border-left" style="border-left: 5px solid #dc3545;">
+            <div class="card-body">
+                <h6 class="text-muted text-uppercase small fw-bold">Bottle Debt</h6>
+                <div class="kpi-value text-danger">@Model.NetBottleDebt</div>
+                <div class="small text-muted mt-2">Containers to Recover</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <!-- Recent Transactions -->
+    <div class="col-md-8 mb-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-header bg-white py-3">
+                <h5 class="mb-0 fw-bold">Recent Transactions</h5>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="bg-light">
+                            <tr>
+                                <th class="px-3">ID</th>
+                                <th>Customer</th>
+                                <th>Type</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                                <th class="text-end px-3">Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.RecentTransactions)
+                            {
+                                <tr>
+                                    <td class="px-3 fw-bold">#@item.Id</td>
+                                    <td>@item.CustomerName</td>
+                                    <td>
+                                        <span class="badge @(item.Type == "delivery" ? "bg-info text-dark" : "bg-light text-dark border")">
+                                            @item.Type
+                                        </span>
+                                    </td>
+                                    <td class="fw-bold text-primary">₱@item.Amount.ToString("N2")</td>
+                                    <td>
+                                        <span class="badge rounded-pill @(item.Status == "completed" ? "bg-success" : "bg-warning")">
+                                            @item.Status
+                                        </span>
+                                    </td>
+                                    <td class="text-end px-3 small text-muted">@item.CreatedAt.ToString("g")</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="card-footer bg-white text-center py-3">
+                <a asp-controller="Sales" asp-action="Index" class="small fw-bold text-decoration-none">View All Transactions <i class="bi bi-arrow-right"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="col-md-4 mb-4">
+        <div class="card shadow-sm mb-4">
+            <div class="card-body">
+                <h5 class="fw-bold mb-3">Quick Actions</h5>
+                <div class="d-grid gap-2">
+                    <a asp-controller="Customers" asp-action="Create" class="btn btn-outline-primary text-start">
+                        <i class="bi bi-person-plus me-2"></i> Register New Customer
+                    </a>
+                    <a asp-controller="Ledger" asp-action="Index" class="btn btn-outline-secondary text-start">
+                        <i class="bi bi-journal-check me-2"></i> Record Bottle Returns
+                    </a>
+                    <a asp-controller="Products" asp-action="Index" class="btn btn-outline-dark text-start">
+                        <i class="bi bi-box-seam me-2"></i> Check Inventory
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card bg-primary text-white shadow-sm p-3">
+            <div class="card-body text-center">
+                <i class="bi bi-droplet-fill display-4 mb-3 d-block"></i>
+                <p class="mb-0 small opacity-75 text-uppercase fw-bold">Station Health</p>
+                <h4 class="fw-bold mb-0">OPTIMAL</h4>
+            </div>
+        </div>
+    </div>
+</div>

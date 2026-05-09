@@ -1,0 +1,97 @@
+@model H2BIG.Web.ViewModels.SaleViewModel
+@{
+    ViewData["Title"] = "New Sale";
+}
+
+<div class="row justify-content-center pt-4">
+    <div class="col-md-8">
+        <div class="card shadow-lg border-0">
+            <div class="card-header bg-primary text-white py-3">
+                <h4 class="mb-0 fw-bold"><i class="bi bi-cart-plus me-2"></i> POS - Process Sale</h4>
+            </div>
+            <div class="card-body p-4">
+                <form asp-action="Create" method="post">
+                    @Html.AntiForgeryToken()
+                    <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+
+                    <div class="row">
+                        <!-- Left Column: Customer & Product -->
+                        <div class="col-md-7">
+                            <div class="mb-4">
+                                <label asp-for="CustomerId" class="form-label fw-bold"></label>
+                                <select asp-for="CustomerId" asp-items="ViewBag.Customers" class="form-select form-select-lg border-primary shadow-none">
+                                    <option value="">-- Select Customer --</option>
+                                </select>
+                                <span asp-validation-for="CustomerId" class="text-danger small"></span>
+                                <div class="mt-2 small text-muted">
+                                    <a asp-controller="Customers" asp-action="Create" class="text-decoration-none"><i class="bi bi-plus"></i> Register new customer</a>
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label asp-for="ProductId" class="form-label fw-bold"></label>
+                                <select asp-for="ProductId" asp-items="ViewBag.Products" class="form-select form-select-lg border-primary shadow-none">
+                                    <option value="">-- Select Product --</option>
+                                </select>
+                                <span asp-validation-for="ProductId" class="text-danger small"></span>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-4">
+                                    <label asp-for="Quantity" class="form-label fw-bold"></label>
+                                    <input asp-for="Quantity" class="form-control form-control-lg border-primary shadow-none text-center fw-bold" type="number" min="1" />
+                                    <span asp-validation-for="Quantity" class="text-danger small"></span>
+                                </div>
+                                <div class="col-md-6 mb-4">
+                                    <label asp-for="Type" class="form-label fw-bold"></label>
+                                    <select asp-for="Type" class="form-select form-select-lg border-primary shadow-none">
+                                        <option value="walk-in">Walk-in</option>
+                                        <option value="delivery">Delivery</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Column: Bottle Ledger Updates -->
+                        <div class="col-md-5">
+                            <div class="bg-light p-4 rounded-4 h-100 border border-primary border-opacity-25">
+                                <h5 class="fw-bold mb-4 text-primary"><i class="bi bi-journal-text me-2"></i> Bottle Tracking</h5>
+                                
+                                <div class="mb-4">
+                                    <label asp-for="BottlesOut" class="form-label fw-bold"></label>
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-danger text-white border-0"><i class="bi bi-arrow-up-right"></i></span>
+                                        <input asp-for="BottlesOut" class="form-control form-control-lg shadow-none text-center" type="number" min="0" />
+                                    </div>
+                                    <p class="small text-muted mt-1">Number of bottles taken by customer.</p>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label asp-for="BottlesIn" class="form-label fw-bold"></label>
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-success text-white border-0"><i class="bi bi-arrow-down-left"></i></span>
+                                        <input asp-for="BottlesIn" class="form-control form-control-lg shadow-none text-center" type="number" min="0" />
+                                    </div>
+                                    <p class="small text-muted mt-1">Empty bottles returned by customer.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr class="my-4" />
+
+                    <div class="d-flex justify-content-between align-items-center">
+                        <a asp-action="Index" class="btn btn-outline-secondary px-4 py-2">Cancel</a>
+                        <button type="submit" class="btn btn-primary px-5 py-2 fs-5 shadow-sm">
+                            Complete Transaction <i class="bi bi-check2-circle ms-2"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

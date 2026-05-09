@@ -1,0 +1,82 @@
+@model H2BIG.Web.Models.Transaction
+@{
+    ViewData["Title"] = "Transaction Receipt";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="d-flex justify-content-between align-items-center mb-4 no-print">
+            <a asp-action="Index" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left"></i> Back to Sales
+            </a>
+            <button onclick="window.print()" class="btn btn-primary">
+                <i class="bi bi-printer"></i> Print Receipt
+            </button>
+        </div>
+
+        <div class="card border-0 shadow-lg p-5 receipt-card">
+            <div class="text-center mb-5">
+                <h1 class="fw-bold text-primary mb-0">H2BIG</h1>
+                <p class="text-muted">Water Refilling Station Management</p>
+                <div class="border-bottom my-3"></div>
+                <h5 class="fw-bold">SALES RECEIPT</h5>
+                <p class="mb-0">Transaction #@Model.Id.ToString("D5")</p>
+                <p class="text-muted small">@Model.CreatedAt.ToString("MMMM dd, yyyy - hh:mm tt")</p>
+            </div>
+
+            <div class="mb-4">
+                <h6 class="text-muted small text-uppercase fw-bold border-bottom pb-2">Customer Details</h6>
+                <div class="d-flex justify-content-between mb-1">
+                    <span>Name:</span>
+                    <span class="fw-bold">@Model.Customer?.FullName</span>
+                </div>
+                <div class="d-flex justify-content-between mb-1">
+                    <span>Contact No:</span>
+                    <span>@Model.Customer?.ContactNo</span>
+                </div>
+                <div class="d-flex justify-content-between">
+                    <span>Address:</span>
+                    <span class="text-end" style="max-width: 200px;">@Model.Customer?.Address</span>
+                </div>
+            </div>
+
+            <div class="mb-5">
+                <h6 class="text-muted small text-uppercase fw-bold border-bottom pb-2">Transaction Details</h6>
+                <div class="d-flex justify-content-between mb-1">
+                    <span>Type:</span>
+                    <span class="text-capitalize">@Model.Type</span>
+                </div>
+                <div class="d-flex justify-content-between mb-1">
+                    <span>Status:</span>
+                    <span class="text-capitalize text-success fw-bold">@Model.Status</span>
+                </div>
+                
+                @foreach (var entry in Model.BottleLedgerEntries)
+                {
+                    <div class="d-flex justify-content-between small text-muted">
+                        <span>Bottles Out / In:</span>
+                        <span>@entry.BottlesOut / @entry.BottlesIn</span>
+                    </div>
+                }
+            </div>
+
+            <div class="bg-light p-4 rounded-3 text-center mb-4">
+                <h6 class="text-muted small mb-1">TOTAL AMOUNT PAID</h6>
+                <h2 class="fw-bold text-primary mb-0">₱@Model.TotalAmount.ToString("N2")</h2>
+            </div>
+
+            <div class="text-center mt-5 text-muted small">
+                <p>Thank you for your business!</p>
+                <p class="mb-0">Please keep this receipt for your records.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    @@media print {
+        .no-print { display: none !important; }
+        body { background: white !important; }
+        .receipt-card { box-shadow: none !important; border: 1px solid #ddd !important; }
+    }
+</style>

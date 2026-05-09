@@ -1,0 +1,82 @@
+:root {
+    --primary-blue: #005FB8;
+    --dark-blue: #004a8f;
+    --light-blue: #e6f2ff;
+    --accent-color: #00d4ff;
+    --text-dark: #2d3436;
+    --bg-gray: #f8f9fa;
+    --glass-bg: rgba(255, 255, 255, 0.9);
+}
+
+body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background-color: var(--bg-gray);
+    color: var(--text-dark);
+}
+
+.navbar {
+    background: var(--primary-blue) !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.navbar-brand {
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.card {
+    border: none;
+    border-radius: 12px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary-blue), var(--dark-blue));
+    border: none;
+    border-radius: 8px;
+    padding: 10px 24px;
+    font-weight: 600;
+}
+
+.btn-primary:hover {
+    background: var(--dark-blue);
+    transform: scale(1.02);
+}
+
+/* Glassmorphism Sidebar */
+.sidebar {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border-right: 1px solid rgba(0, 0, 0, 0.05);
+    min-height: 100vh;
+}
+
+.nav-link {
+    color: var(--text-dark);
+    border-radius: 8px;
+    margin: 4px 0;
+    transition: all 0.2s;
+}
+
+.nav-link:hover, .nav-link.active {
+    background-color: var(--light-blue);
+    color: var(--primary-blue);
+    font-weight: 600;
+}
+
+/* Dashboard KPIs */
+.kpi-card {
+    border-left: 5px solid var(--primary-blue);
+}
+
+.kpi-value {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--primary-blue);
+}
